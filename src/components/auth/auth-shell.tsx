@@ -106,15 +106,14 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
           {mode === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
 
-        <div className="mx-auto w-full max-w-md space-y-6">
-          <div className="space-y-1.5">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
-              {title}
-            </h2>
-            <p className="text-sm text-[var(--text-secondary)]">{subtitle}</p>
-          </div>
-
-          <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-card)] p-6 sm:p-7 shadow-xl shadow-black/[0.03]">
+        <div className="mx-auto w-full max-w-md">
+          <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-card)] p-6 sm:p-8 shadow-[var(--shadow-elevated)]">
+            <div className="mb-6 space-y-1">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">
+                {title}
+              </h2>
+              <p className="text-sm text-[var(--text-secondary)]">{subtitle}</p>
+            </div>
             {children}
           </div>
         </div>
