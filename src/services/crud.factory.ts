@@ -26,6 +26,14 @@ interface RawPaginatedShape<T> {
   results?: T[];
   docs?: T[];
   data?: T[] | RawPaginatedShape<T>;
+  meta?: {
+    total?: number;
+    page?: number;
+    limit?: number;
+    totalPages?: number;
+    hasNext?: boolean;
+    hasPrev?: boolean;
+  };
   total?: number;
   totalCount?: number;
   count?: number;
@@ -73,10 +81,19 @@ function normalizePaginated<T>(raw: unknown, params?: ListQueryParams): Paginate
     (Array.isArray(root.data) ? root.data : []) ??
     [];
 
-  const total = nested.total ?? nested.totalCount ?? nested.count ?? root.total ?? items.length;
-  const resolvedPage = nested.page ?? page;
-  const resolvedLimit = nested.limit ?? limit;
-  const totalPages = nested.totalPages ?? Math.max(1, Math.ceil(total / resolvedLimit));
+  const total =
+    nested.total ??
+    nested.totalCount ??
+    nested.count ??
+    root.meta?.total ??
+    root.total ??
+    items.length;
+  const resolvedPage = nested.page ?? root.meta?.page ?? page;
+  const resolvedLimit = nested.limit ?? root.meta?.limit ?? limit;
+  const totalPages =
+    nested.totalPages ??
+    root.meta?.totalPages ??
+    Math.max(1, Math.ceil(total / resolvedLimit));
 
   return {
     items,

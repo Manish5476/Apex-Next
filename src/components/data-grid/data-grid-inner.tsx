@@ -208,8 +208,9 @@ export function DataGridInner<
             controller.signal
           );
 
-          setInfiniteEmpty(res.total === 0);
-          params.successCallback(res.items, res.total);
+          const lastRow = Number.isFinite(res.total) ? Math.max(0, res.total) : res.items.length;
+          setInfiniteEmpty(lastRow === 0);
+          params.successCallback(res.items, lastRow);
         } catch (err) {
           const apiErr = err as ApiError;
           if (!apiErr.isCancelled) {
@@ -224,7 +225,13 @@ export function DataGridInner<
     };
   }, [service, debouncedSearch]);
 
+  const mountedRef = React.useRef(false);
+
   React.useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
     if (mode === 'infinite' && gridApiRef.current) {
       gridApiRef.current.setGridOption('datasource', buildInfiniteDatasource());
     }
