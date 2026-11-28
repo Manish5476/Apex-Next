@@ -94,16 +94,23 @@ export function DataGridInner<
   const resolvedTheme = resolveThemeMode(themeMode);
 
   const gridTheme = React.useMemo(() => {
+    const isDark = resolvedTheme === 'dark';
     const base = themeQuartz.withParams({
-      borderRadius: 8,
+      borderRadius: 10,
+      wrapperBorderRadius: 12,
       spacing: 8,
+      cellHorizontalPadding: 14,
       fontSize: 13,
       headerFontSize: 12,
       headerFontWeight: 600,
+      accentColor: isDark ? '#6366f1' : '#4f46e5',
+      backgroundColor: isDark ? '#111622' : '#ffffff',
+      headerBackgroundColor: isDark ? '#151b29' : '#f8fafc',
+      rowHoverColor: isDark ? 'rgba(99, 102, 241, 0.08)' : '#f5f7ff',
+      borderColor: isDark ? '#1f2937' : '#e4e7ec',
+      foregroundColor: isDark ? '#f3f4f6' : '#0d1117',
     });
-    return resolvedTheme === 'dark'
-      ? base.withPart(colorSchemeDark)
-      : base.withPart(colorSchemeLight);
+    return isDark ? base.withPart(colorSchemeDark) : base.withPart(colorSchemeLight);
   }, [resolvedTheme]);
 
   const gridApiRef = React.useRef<GridApi<TEntity> | null>(null);
@@ -456,7 +463,7 @@ export function DataGridInner<
       )}
 
       <div
-        className="relative w-full overflow-hidden rounded-2xl border border-[var(--border-primary)] bg-[var(--surface-card)] shadow-xs"
+        className="relative w-full overflow-hidden rounded-xl border border-[var(--border-primary)] bg-[var(--surface-card)] shadow-[var(--shadow-card)]"
         style={{ height }}
       >
         <AgGridReact<TEntity>

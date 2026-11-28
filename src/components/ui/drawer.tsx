@@ -46,7 +46,7 @@ export function Drawer({
   return (
     <div className={cn('fixed inset-0 z-50 flex', side === 'right' ? 'justify-end' : 'justify-start')}>
       <div
-        className="fixed inset-0 bg-black/45 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -55,13 +55,13 @@ export function Drawer({
         aria-modal="true"
         aria-label={title}
         className={cn(
-          'relative z-10 flex h-full w-full flex-col bg-[var(--surface-card)] shadow-2xl',
+          'relative z-10 flex h-full w-full flex-col bg-[var(--surface-card)] shadow-[var(--shadow-elevated)]',
           side === 'right' ? 'border-l' : 'border-r',
           'border-[var(--border-primary)]',
           SIZE_CLASS[size]
         )}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-primary)] px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-primary)] bg-[var(--bg-secondary)]/60 px-6 py-4">
           <div>
             <h2 className="text-base font-bold text-[var(--text-primary)]">{title}</h2>
             {description && (

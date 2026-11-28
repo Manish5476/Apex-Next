@@ -76,12 +76,18 @@ export function Sidebar() {
                 type="button"
                 onClick={() => handleNavigate(item)}
                 className={cn(
-                  'group flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-medium transition-all duration-150 cursor-pointer',
+                  'relative group flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[13px] font-medium transition-all duration-150 cursor-pointer',
                   active
-                    ? 'bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] text-[var(--accent-primary)] font-semibold'
+                    ? 'bg-[color-mix(in_srgb,var(--accent-primary)_10%,transparent)] text-[var(--accent-primary)] font-semibold'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]'
                 )}
               >
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-[var(--accent-primary)]"
+                  />
+                )}
                 <span className="flex items-center gap-2.5 truncate">
                   <Icon
                     className={cn(
