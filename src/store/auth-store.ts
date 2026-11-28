@@ -6,11 +6,24 @@ import { APP_CONFIG } from '@/config/app.config';
 
 export interface AuthUser {
   _id: string;
+  id?: string;
   name: string;
   email: string;
   role?: string | { name?: string };
+  roles?: string[];
+  isOwner?: boolean;
+  isSuperAdmin?: boolean;
   organizationId?: string;
   permissions?: string[];
+}
+
+export function hasPermission(user: AuthUser | null | undefined, permission: string): boolean {
+  if (!user) return false;
+  if (user.isOwner || user.isSuperAdmin) return true;
+  const roles = (user.roles ?? []).map((r) => r.toLowerCase());
+  if (roles.includes('owner') || roles.includes('superadmin')) return true;
+  const perms = user.permissions ?? [];
+  return perms.includes('*') || perms.includes(permission);
 }
 
 interface AuthState {

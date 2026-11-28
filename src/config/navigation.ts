@@ -81,6 +81,7 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'System',
     items: [
+      { id: 'roles', label: 'Roles & Permissions', href: '/roles', icon: 'ShieldCheck', section: 'System' },
       { id: 'settings', label: 'Settings', href: '/settings', icon: 'Settings', section: 'System' },
     ],
   },

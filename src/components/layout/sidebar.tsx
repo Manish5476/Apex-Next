@@ -11,6 +11,7 @@ import {
   FileText,
   UserCheck,
   Wallet,
+  ShieldCheck,
   Settings,
   X,
   type LucideIcon,
@@ -30,6 +31,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   FileText,
   UserCheck,
   Wallet,
+  ShieldCheck,
   Settings,
 };
 

@@ -40,10 +40,13 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
   const { mode, toggleMode, toggleSidebarPinned, setMobileSidebarOpen } = useThemeStore();
   const { user, clearSession } = useAuthStore();
 
-  const roleName =
-    typeof user?.role === 'string'
-      ? user.role
-      : user?.role?.name || 'Admin';
+  const roleName = user?.isOwner
+    ? 'Owner'
+    : user?.isSuperAdmin
+      ? 'Super Admin'
+      : (typeof user?.role === 'string' ? user.role : user?.role?.name) ||
+        user?.roles?.[0] ||
+        'User';
 
   const handleLogout = () => {
     void authService.logout();
