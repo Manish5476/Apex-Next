@@ -12,6 +12,7 @@ import {
   type ColumnState,
   type GridApi,
   type GridReadyEvent,
+  type ICellRendererParams,
   type IDatasource,
   type IGetRowsParams,
   type RowSelectionOptions,
@@ -213,7 +214,8 @@ export function DataGridInner<
           const apiErr = err as ApiError;
           if (!apiErr.isCancelled) {
             setInfiniteError(apiErr.message || 'Failed to load data');
-            params.failCallback();
+            setInfiniteEmpty(true);
+            params.successCallback([], 0);
           }
         } finally {
           setInfiniteLoading(false);
@@ -327,7 +329,12 @@ export function DataGridInner<
       pinned: col.pinned,
       hide: col.hide,
       valueFormatter: col.valueFormatter,
-      cellRenderer: col.cellRenderer,
+      cellRenderer: col.cellRenderer
+        ? (params: ICellRendererParams<TEntity>) => {
+            if (!params.data) return null;
+            return col.cellRenderer!(params);
+          }
+        : undefined,
     }));
 
     const hasAnyAction =
@@ -449,6 +456,16 @@ export function DataGridInner<
           theme={gridTheme}
           columnDefs={colDefs}
           defaultColDef={defaultColDef}
+          selectionColumnDef={{
+            pinned: 'left',
+            width: 48,
+            minWidth: 48,
+            maxWidth: 48,
+            resizable: false,
+            suppressMovable: true,
+          }}
+          rowHeight={52}
+          headerHeight={42}
           rowModelType={mode === 'infinite' ? 'infinite' : 'clientSide'}
           rowData={mode === 'client' ? clientRows : undefined}
           cacheBlockSize={pageSize}

@@ -62,8 +62,28 @@ export const authService = {
   },
 
   async register(payload: RegisterPayload): Promise<AuthSessionResult> {
-    const res = await apiClient.post('/auth/register', payload);
-    return unwrapAuthPayload(res.data);
+    const cleanOrg = payload.organizationName.trim();
+    const shopPrefix = cleanOrg
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .toUpperCase()
+      .slice(0, 6) || 'APEX';
+    const uniqueShopId = `${shopPrefix}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+
+    await apiClient.post('/organizations', {
+      organizationName: cleanOrg,
+      uniqueShopId,
+      primaryEmail: payload.email.trim(),
+      primaryPhone: payload.phone?.trim() || '9999999999',
+      ownerName: payload.name.trim(),
+      ownerEmail: payload.email.trim(),
+      ownerPassword: payload.password,
+    });
+
+    return this.login({
+      email: payload.email.trim(),
+      password: payload.password,
+      organizationSlug: uniqueShopId,
+    });
   },
 
   async forgotPassword(email: string): Promise<void> {
