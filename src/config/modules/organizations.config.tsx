@@ -50,6 +50,72 @@ export const ORGANIZATION_COLUMNS: GridColumnSchema<Organization>[] = [
     field: 'gstNumber',
     headerName: 'GSTIN',
     width: 155,
+    valueFormatter: (p) => (p.value ? String(p.value) : '—'),
+  },
+  {
+    field: 'slug',
+    headerName: 'Slug',
+    width: 130,
+    cellRenderer: (params: ICellRendererParams<Organization>) => {
+      const slug = params.data?.slug;
+      return slug ? (
+        <span className="font-mono text-xs text-[var(--text-secondary)]">{slug}</span>
+      ) : (
+        <span className="text-[var(--text-tertiary)]">—</span>
+      );
+    },
+  },
+  {
+    field: 'address',
+    headerName: 'Country',
+    width: 115,
+    sortable: false,
+    filterable: false,
+    cellRenderer: (params: ICellRendererParams<Organization>) => {
+      const addr = params.data?.address;
+      const text = [addr?.city, addr?.country].filter(Boolean).join(', ') || '—';
+      return <span className="text-xs text-[var(--text-secondary)]">{text}</span>;
+    },
+  },
+  {
+    field: 'settings',
+    headerName: 'Currency / FY',
+    width: 145,
+    sortable: false,
+    filterable: false,
+    cellRenderer: (params: ICellRendererParams<Organization>) => {
+      const s = params.data?.settings;
+      if (!s?.currency) return <span className="text-[var(--text-tertiary)]">—</span>;
+      return (
+        <Badge variant="outline" className="font-mono text-[11px]">
+          {s.currency} · {s.financialYearStart || 'April'}
+        </Badge>
+      );
+    },
+  },
+  {
+    field: 'branches',
+    headerName: 'Branches',
+    width: 105,
+    sortable: false,
+    filterable: false,
+    cellRenderer: (params: ICellRendererParams<Organization>) => {
+      return <Badge variant="secondary">{params.data?.branches?.length ?? 0}</Badge>;
+    },
+  },
+  {
+    field: 'whatsappWallet',
+    headerName: 'WA Credits',
+    width: 115,
+    sortable: false,
+    filterable: false,
+    cellRenderer: (params: ICellRendererParams<Organization>) => {
+      return (
+        <span className="tabular-nums text-xs font-medium">
+          {params.data?.whatsappWallet?.credits ?? 0}
+        </span>
+      );
+    },
   },
   {
     field: 'isActive',

@@ -27,6 +27,8 @@ export interface Organization extends BaseEntity {
   logo?: string;
   address?: OrganizationAddress;
   settings?: OrganizationSettings;
+  branches?: string[];
+  whatsappWallet?: { credits?: number };
   isActive: boolean;
 }
 
