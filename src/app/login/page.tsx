@@ -56,7 +56,9 @@ export default function LoginPage() {
       };
       const session = await authService.login(payload);
       if (!session.token || !session.user) {
-        setServerError('Authentication succeeded but session payload was incomplete.');
+        const msg = 'Authentication succeeded but session payload was incomplete.';
+        setServerError(msg);
+        toast.error('Sign in failed', msg);
         return;
       }
       setSession(session.user, session.token, session.refreshToken);
@@ -64,7 +66,9 @@ export default function LoginPage() {
       router.replace('/dashboard');
     } catch (err) {
       const apiErr = err as ApiError;
-      setServerError(apiErr.message || 'Invalid credentials. Please try again.');
+      const msg = apiErr.message || 'Invalid credentials. Please try again.';
+      setServerError(msg);
+      toast.error('Sign in failed', msg);
     }
   };
 

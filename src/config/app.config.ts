@@ -11,7 +11,7 @@ export const APP_CONFIG = {
   api: {
     baseUrl: env.apiUrl,
     socketUrl: env.socketUrl,
-    timeoutMs: 15_000,
+    timeoutMs: 45_000,
     retryCount: 1,
   },
   pagination: {

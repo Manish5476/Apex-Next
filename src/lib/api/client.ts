@@ -51,21 +51,32 @@ export function normalizeApiError(error: unknown): ApiError {
   if (axios.isAxiosError(error)) {
     const axiosErr = error as AxiosError<{
       message?: string;
-      error?: string;
+      error?: string | { code?: string; message?: string; details?: unknown };
       code?: string;
       errors?: unknown;
     }>;
     const status = axiosErr.response?.status ?? 0;
+    const isTimeout = axiosErr.code === 'ECONNABORTED' || axiosErr.code === 'ETIMEDOUT';
     const isNetworkError = !axiosErr.response && axiosErr.code !== 'ERR_CANCELED';
+    const data = axiosErr.response?.data;
+    const nestedError = typeof data?.error === 'object' && data.error !== null ? data.error : undefined;
+    const serverMessage =
+      data?.message ||
+      (typeof data?.error === 'string' ? data.error : nestedError?.message);
+    const serverCode = data?.code || nestedError?.code;
+    const serverDetails = data?.errors ?? nestedError?.details ?? data;
 
     return {
       status,
-      code: axiosErr.response?.data?.code || axiosErr.code || `HTTP_${status || 'ERR'}`,
+      code: serverCode || axiosErr.code || `HTTP_${status || 'ERR'}`,
       message:
-        axiosErr.response?.data?.message ||
-        axiosErr.response?.data?.error ||
-        (isNetworkError ? 'Network error. Please check your connection.' : axiosErr.message),
-      details: axiosErr.response?.data?.errors ?? axiosErr.response?.data,
+        serverMessage ||
+        (isTimeout
+          ? 'Request timed out — the server may be waking up. Please try again.'
+          : isNetworkError
+            ? 'Network error. Please check your connection or backend URL.'
+            : axiosErr.message),
+      details: serverDetails,
       isCancelled: false,
       isNetworkError,
       timestamp: new Date().toISOString(),

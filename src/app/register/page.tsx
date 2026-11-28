@@ -63,7 +63,9 @@ export default function RegisterPage() {
       }
     } catch (err) {
       const apiErr = err as ApiError;
-      setServerError(apiErr.message || 'Registration failed. Please try again.');
+      const msg = apiErr.message || 'Registration failed. Please try again.';
+      setServerError(msg);
+      toast.error('Registration failed', msg);
     }
   };
 
